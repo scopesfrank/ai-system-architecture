@@ -1,4 +1,4 @@
-name: docs-ci
+name: ai-system-architecture docs
 
 on:
   push:
