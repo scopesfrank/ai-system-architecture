@@ -2,6 +2,8 @@
 
 # AI System Architecture (AI Focus)
 
+[![docs-ci](https://github.com/scopesfrank/ai-system-architecture/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/ai-system-architecture/actions/workflows/docs-ci.yml)
+
 **Production case study & Architecture Decision Records for long-context autonomous AI agents** -
 with real, measured FinOps telemetry instead of estimates.
 
