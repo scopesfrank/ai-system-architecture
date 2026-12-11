@@ -71,7 +71,7 @@ In der Architektur agentischer KI-Systeme zählen **Harness-Passung und Cache-St
 
 The figures in this ADR are **provider-reported telemetry, not estimates**:
 
-- **Source:** the OpenRouter account *usage & spend* dashboard (provider-side metering of the agent harness). Window: **Last 30 days**, ending **2026-12-11**. The screenshots in [`../assets/`](../assets/) are the primary evidence.
+- **Source:** the OpenRouter account *usage & spend* dashboard (provider-side metering of the agent harness). Window: **Last 30 days**, ending **2026-12-10**. The screenshots in [`../assets/`](../assets/) are the primary evidence.
 - **Metrics** — token volume, request count, cache hit rate, blended $/1M tokens and total spend — are read directly from that dashboard; no figure is modelled or extrapolated.
 - **Model evaluation (22 models):** every model that received traffic in the window appears in the account's model list (`View all (22)`). **DeepSeek V4.1 Flash** carried the production load (≈4.55B of the 4.76B account tokens); the rest are targeted sub-tasks and standalone evaluations.
 - **Controlled test:** the two-day **GPT-6.1 Terra** run (Dec 6–7) is the single highest daily cost bar in the *Usage by model* chart — the spike that triggered the rollback.
@@ -86,7 +86,7 @@ The figures in this ADR are **provider-reported telemetry, not estimates**:
 
 Die Zahlen in diesem ADR sind **vom Anbieter gemeldete Telemetrie, keine Schätzungen**:
 
-- **Quelle:** das OpenRouter-Konto-*Nutzungs-&-Kosten*-Dashboard (anbieterseitige Messung des Agent-Harness). Fenster: **letzte 30 Tage**, endend am **11.12.2026**. Die Screenshots in [`../assets/`](../assets/) sind der Primärbeleg.
+- **Quelle:** das OpenRouter-Konto-*Nutzungs-&-Kosten*-Dashboard (anbieterseitige Messung des Agent-Harness). Fenster: **letzte 30 Tage**, endend am **10.12.2026**. Die Screenshots in [`../assets/`](../assets/) sind der Primärbeleg.
 - **Metriken** – Token-Volumen, Request-Anzahl, Cache Hit Rate, Blended $/1M Tokens und Gesamtkosten – werden direkt aus diesem Dashboard abgelesen; kein Wert ist modelliert oder hochgerechnet.
 - **Modellevaluation (22 Modelle):** jedes Modell mit Traffic im Fenster erscheint in der Modellliste des Kontos (`View all (22)`). **DeepSeek V4.1 Flash** trug die Produktionslast (≈4,55 Mrd. der 4,76 Mrd. Konto-Tokens); der Rest sind gezielte Teilaufgaben und Einzelevaluierungen.
 - **Kontrollierter Test:** der zweitägige **GPT-6.1-Terra**-Lauf (6.–7. Dez.) ist der höchste Tageskosten-Balken im Chart *Usage by model* – der Ausreißer, der den Rollback ausgelöst hat.
