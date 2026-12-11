@@ -29,6 +29,8 @@ predictable, near-flat unit cost.
 
 ➡️ **Full ADR & trade-offs:** [`docs/adr-ai-finops.md`](docs/adr-ai-finops.md)
 
+All figures are **provider-reported telemetry** (OpenRouter usage dashboard, last 30 days ending 2026-12-11), not estimates — methodology and stated limits: see the ADR.
+
 ## Architecture Decision Records
 
 | ADR | Topic |
@@ -65,6 +67,8 @@ hochvolumige Agent-Workflows zu planbaren, nahezu konstanten Stückkosten ermög
 | **Gesamtkosten** | $76,79 | +3,1 % |
 
 ➡️ **Vollständiges ADR & Trade-offs:** [`docs/adr-ai-finops.md`](docs/adr-ai-finops.md)
+
+Alle Zahlen sind **vom Anbieter gemeldete Telemetrie** (OpenRouter-Nutzungs-Dashboard, letzte 30 Tage bis 11.12.2026), keine Schätzungen — Methodik und benannte Grenzen: siehe ADR.
 
 ## Architecture Decision Records
 
