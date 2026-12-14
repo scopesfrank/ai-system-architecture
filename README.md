@@ -9,7 +9,8 @@ with real, measured FinOps telemetry instead of estimates.
 
 > **Status: sanitized case study.** The dashboards are **real 30-day telemetry** from a live agent
 > system; this repository documents the decisions and the method - **not the full production code**,
-> credentials or private identifiers.
+> credentials or private identifiers. A secret scan (gitleaks) runs on every push in CI
+> (`.github/workflows/docs-ci.yml`).
 
 Running an autonomous, multi-step agent over large persistent contexts (~138K tokens per
 request) is only economical with strict context architecture and empirical model evaluation.
@@ -32,7 +33,7 @@ predictable, near-flat unit cost.
 
 ➡️ **Full ADR & trade-offs:** [`docs/adr-ai-finops.md`](docs/adr-ai-finops.md)
 
-All figures are **provider-reported telemetry** (OpenRouter usage dashboard, last 30 days ending 2026-12-10), not estimates — methodology and stated limits: see the ADR.
+All figures are **provider-reported telemetry** (OpenRouter usage dashboard, last 30 days ending 2026-12-10), not estimates - methodology and stated limits: see the ADR.
 
 ## Architecture Decision Records
 
@@ -51,6 +52,7 @@ mit realer, gemessener FinOps-Telemetrie statt Schätzungen.
 > **Status: sanitisierte Fallstudie.** Die Dashboards sind **echte 30-Tage-Telemetrie** aus dem
 > Betrieb eines Live-Agent-Systems; dieses Repository dokumentiert die Entscheidungen und die
 > Methode - **nicht der komplette Produktionscode**, keine Zugangsdaten oder privaten Identifikatoren.
+> Ein Secret-Scan (gitleaks) läuft bei jedem Push in der CI (`.github/workflows/docs-ci.yml`).
 
 Der Betrieb eines autonomen, mehrstufigen Agenten über große, persistente Kontexte
 (~138K Tokens pro Request) ist nur mit strikter Kontext-Architektur und empirischer
@@ -71,7 +73,7 @@ hochvolumige Agent-Workflows zu planbaren, nahezu konstanten Stückkosten ermög
 
 ➡️ **Vollständiges ADR & Trade-offs:** [`docs/adr-ai-finops.md`](docs/adr-ai-finops.md)
 
-Alle Zahlen sind **vom Anbieter gemeldete Telemetrie** (OpenRouter-Nutzungs-Dashboard, letzte 30 Tage bis 10.12.2026), keine Schätzungen — Methodik und benannte Grenzen: siehe ADR.
+Alle Zahlen sind **vom Anbieter gemeldete Telemetrie** (OpenRouter-Nutzungs-Dashboard, letzte 30 Tage bis 10.12.2026), keine Schätzungen - Methodik und benannte Grenzen: siehe ADR.
 
 ## Architecture Decision Records
 

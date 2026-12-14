@@ -5,12 +5,12 @@
 ## ADR: Prompt Caching & Model Routing for Long-Context AI Agents
 
 ### Context
-Running autonomous, multi-step AI agents over large, persistent contexts (~138K tokens per request) quickly becomes cost-prohibitive under naive API usage. Without strict context architecture and empirical model evaluation, token volume scales linearly with spend—and higher-priced frontier models do not automatically guarantee better agentic execution.
+Running autonomous, multi-step AI agents over large, persistent contexts (~138K tokens per request) quickly becomes cost-prohibitive under naive API usage. Without strict context architecture and empirical model evaluation, token volume scales linearly with spend - and higher-priced frontier models do not automatically guarantee better agentic execution.
 
 ### Architectural Decisions
 1. **Cache-First Context Design:** Structured system prompts, tool definitions, and working memory to maximize prefix stability across agent loops, avoiding cache invalidation from dynamic injections.
-2. **Empirical Model Benchmarking (22 Models):** Continuously tested 22 models across real workloads instead of defaulting to frontier pricing. Standardized on **DeepSeek V4.1 Flash** as the primary execution engine, using secondary models only for targeted sub-tasks.
-3. **Rejecting Price-as-a-Proxy-for-Quality:** A controlled 2-day production test with **GPT-6.1 Terra** (Dec 6–7) caused the highest daily cost spike of the month while delivering weaker problem-solving behavior ("lazy agent" shortcuts) than the primary baseline—leading to an immediate rollback.
+2. **Empirical Model Benchmarking (22 Models):** 22 models were exercised on real workloads during the window instead of defaulting to frontier pricing (evidence: the account's model list, `View all (22)`; full evaluation logs are not part of this snapshot). Standardized on **DeepSeek V4.1 Flash** as the primary execution engine, using secondary models only for targeted sub-tasks.
+3. **Rejecting Price-as-a-Proxy-for-Quality:** A controlled 2-day production test with **GPT-6.1 Terra** (Dec 6–7) produced the highest daily cost spike of the month (see the *Usage by model* chart) while showing weaker problem-solving in that test ("lazy agent" shortcuts) than the primary baseline; the harness was rolled back to the primary model (the internal evaluation notes are not part of this snapshot).
 
 ### Measured Outcomes (30-Day Production Dashboard)
 
@@ -47,10 +47,12 @@ Der Betrieb autonomer, mehrstufiger KI-Agenten über große, persistente Kontext
 
 ### Architekturentscheidungen
 1. **Cache-First-Kontextdesign:** System-Prompts, Tool-Definitionen und Arbeitskontext wurden auf maximale Präfix-Stabilität ausgelegt, um Cache-Misses durch dynamische Änderungen innerhalb von Agent-Loops zu vermeiden.
-2. **Empirisches Modell-Benchmarking (22 Modelle):** Statt pauschal auf Frontier-Preise zu setzen, wurden 22 Modelle an realen Workloads gemessen. **DeepSeek V4.1 Flash** etablierte sich als Hauptmodell, ergänzt durch Nebenmodelle für gezielte Teilaufgaben.
-3. **Preis ist kein Qualitätsgarant:** Ein kontrollierter 2-Tage-Test mit **GPT-6.1 Terra** (6.–7. Dez.) verursachte den höchsten Tageskosten-Ausreißer des Monats bei gleichzeitig schwächerer Problemlösung („Lazy-Agent“-Verhalten) – Konsequenz war ein sofortiger Rollback.
+2. **Empirisches Modell-Benchmarking (22 Modelle):** Statt pauschal auf Frontier-Preise zu setzen, wurden 22 Modelle im Fenster an realen Workloads eingesetzt (Beleg: die Modellliste des Kontos, `View all (22)`; vollständige Evaluations-Logs sind nicht Teil dieses Snapshots). **DeepSeek V4.1 Flash** etablierte sich als Hauptmodell, ergänzt durch Nebenmodelle für gezielte Teilaufgaben.
+3. **Preis ist kein Qualitätsgarant:** Ein kontrollierter 2-Tage-Test mit **GPT-6.1 Terra** (6.–7. Dez.) verursachte den höchsten Tageskosten-Ausreißer des Monats (siehe Chart *Usage by model*) bei im Test schwächerer Problemlösung („Lazy-Agent“-Verhalten) als das Hauptmodell; das Harness wurde auf das Hauptmodell zurückgerollt (die internen Evaluationsnotizen sind nicht Teil dieses Snapshots).
 
 ### Messbare Ergebnisse (30-Tage-Produktions-Dashboard)
+
+![AI-FinOps-KPIs und Kosten nach Modell](../assets/ai-finops-overview.png)
 
 | Metrik | 30-Tage-Wert | vs. Vorperiode |
 | :--- | :--- | :--- |
@@ -60,7 +62,17 @@ Der Betrieb autonomer, mehrstufiger KI-Agenten über große, persistente Kontext
 | **Blended-Kosten / 1M Tokens** | $0,02 | -31,0 % |
 | **Gesamtkosten** | $76,79 | +3,1 % |
 
-*Hinweis zur Account-Übersicht im Toggle oben: Die accountweite 30-Tage-Ansicht (4,76 Mrd. Tokens über 22 getestete Modelle, 8,27 Mrd. gesamt, 65 Tage Streak) enthält zusätzlich einzelne Modell-Evaluierungen und Testläufe außerhalb des produktiven Haupt-Dashboards.*
+#### Telemetrie-Details (Caching, Request-Volumen & Token-Zusammensetzung)
+![Telemetrie-Details](../assets/ai-finops-telemetry-details.png)
+
+<details>
+<summary>Accountweite Modellverteilung & Aktivität (inkl. experimenteller Tests)</summary>
+
+*Accountweite 30-Tage-Übersicht (4,76 Mrd. Tokens über 22 getestete Modelle, 8,27 Mrd. gesamt, 65 Tage Streak), inklusive einzelner Modell-Evaluierungen und experimenteller Testläufe außerhalb des produktiven Haupt-Dashboards.*
+
+![Account Usage Summary](../assets/ai-finops-account-summary.png)
+
+</details>
 
 ### Fazit
 In der Architektur agentischer KI-Systeme zählen **Harness-Passung und Cache-Stabilität mehr als die reine Modellklasse**. Wer LLM-Inferenz als messbare FinOps-Disziplin behandelt, ermöglicht hochvolumige Agent-Workflows bei planbaren, nahezu konstanten Stückkosten.
@@ -72,12 +84,12 @@ In der Architektur agentischer KI-Systeme zählen **Harness-Passung und Cache-St
 The figures in this ADR are **provider-reported telemetry, not estimates**:
 
 - **Source:** the OpenRouter account *usage & spend* dashboard (provider-side metering of the agent harness). Window: **Last 30 days**, ending **2026-12-10**. The screenshots in [`../assets/`](../assets/) are the primary evidence.
-- **Metrics** — token volume, request count, cache hit rate, blended $/1M tokens and total spend — are read directly from that dashboard; no figure is modelled or extrapolated.
+- **Metrics** - token volume, request count, cache hit rate, blended $/1M tokens and total spend - are read directly from that dashboard; no figure is modelled or extrapolated.
 - **Model evaluation (22 models):** every model that received traffic in the window appears in the account's model list (`View all (22)`). **DeepSeek V4.1 Flash** carried the production load (≈4.55B of the 4.76B account tokens); the rest are targeted sub-tasks and standalone evaluations.
-- **Controlled test:** the two-day **GPT-6.1 Terra** run (Dec 6–7) is the single highest daily cost bar in the *Usage by model* chart — the spike that triggered the rollback.
+- **Controlled test:** the two-day **GPT-6.1 Terra** run (Dec 6–7) is the single highest daily cost bar in the *Usage by model* chart - the spike that triggered the rollback.
 - **Caching:** the *Prompt token caching* panel splits **cached** vs **uncached** prompt tokens; the 95.6% cache hit rate is the provider's own prefix-cache metric.
 
-**Stated limits (honest):** these numbers come from the provider's dashboard and are **not independently audited**. The account-wide view (4.76B tokens across 22 models) also includes experimental runs outside the primary production harness. A raw usage export is available on request.
+**Stated limits (honest):** these numbers come from the provider's dashboard and are **not independently audited**. The account-wide view (4.76B tokens across 22 models) also includes experimental runs outside the primary production harness. The raw usage export is not part of this public snapshot.
 
 <details>
 <summary>🇩🇪 Deutsche Version</summary>
@@ -92,6 +104,6 @@ Die Zahlen in diesem ADR sind **vom Anbieter gemeldete Telemetrie, keine Schätz
 - **Kontrollierter Test:** der zweitägige **GPT-6.1-Terra**-Lauf (6.–7. Dez.) ist der höchste Tageskosten-Balken im Chart *Usage by model* – der Ausreißer, der den Rollback ausgelöst hat.
 - **Caching:** das Panel *Prompt token caching* trennt **gecachte** von **ungecachten** Prompt-Tokens; die 95,6 % Cache Hit Rate ist die Prefix-Cache-Metrik des Anbieters selbst.
 
-**Ehrlich benannte Grenzen:** Diese Zahlen stammen aus dem Anbieter-Dashboard und sind **nicht unabhängig geprüft**. Die accountweite Ansicht (4,76 Mrd. Tokens über 22 Modelle) enthält zudem Testläufe außerhalb des produktiven Haupt-Harness. Ein Roh-Export der Nutzung ist auf Anfrage verfügbar.
+**Ehrlich benannte Grenzen:** Diese Zahlen stammen aus dem Anbieter-Dashboard und sind **nicht unabhängig geprüft**. Die accountweite Ansicht (4,76 Mrd. Tokens über 22 Modelle) enthält zudem Testläufe außerhalb des produktiven Haupt-Harness. Ein Roh-Export der Nutzung ist nicht Teil dieses öffentlichen Snapshots.
 
 </details>
