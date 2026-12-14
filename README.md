@@ -9,7 +9,7 @@ with real, measured FinOps telemetry instead of estimates.
 
 > **Status: sanitized case study.** The dashboards are **real 30-day telemetry** from a live agent
 > system; this repository documents the decisions and the method - **not the full production code**,
-> credentials or private identifiers. A secret scan (gitleaks) runs on every push in CI
+> credentials or private identifiers. A secret scan (gitleaks) runs on pushes to main in CI
 > (`.github/workflows/docs-ci.yml`).
 
 Running an autonomous, multi-step agent over large persistent contexts (~138K tokens per
