@@ -40,5 +40,6 @@ All figures are **provider-reported telemetry** (OpenRouter usage dashboard, las
 | ADR | Topic |
 | :--- | :--- |
 | [ADR-0001](docs/adr-ai-finops.md) | Prompt Caching & Model Routing for Long-Context AI Agents |
+| [ADR-0002](docs/adr-0002-fleet-governance.md) | Fleet Governance for Multi-Agent Operation: Dispatch Contract, Write Boundaries & Tool Guards |
 
 🇩🇪 Deutsche Fassung: [README.de.md](README.de.md)
