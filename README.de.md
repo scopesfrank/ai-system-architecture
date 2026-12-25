@@ -37,3 +37,4 @@ Alle Zahlen sind **vom Anbieter gemeldete Telemetrie** (OpenRouter-Nutzungs-Dash
 | :--- | :--- |
 | [ADR-0001](docs/adr-ai-finops.md) | Prompt Caching & Model Routing für Long-Context-KI-Agenten |
 | [ADR-0002](docs/adr-0002-fleet-governance.md) | Flotten-Governance für den Multi-Agenten-Betrieb: Dispatch-Vertrag, Schreibgrenzen & Werkzeug-Guards |
+| [ADR-0003](docs/adr-0003-worktree-delivery-contract.md) | Worktree-Liefervertrag für Entwicklungsaufträge: Git-Nachweis und Compare-and-Swap-Landung |
